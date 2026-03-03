@@ -7,6 +7,10 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 from dotenv import load_dotenv 
 
+# Streamlit Cloud: Secrets -> 환경변수로 주입
+if "OPENAI_API_KEY" in st.secrets:
+    os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
+
 load_dotenv()
 
 # 임베딩 객체 정의 

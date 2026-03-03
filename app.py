@@ -6,6 +6,11 @@ from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 import re 
 
+import os
+# Streamlit Cloud: Secrets -> 환경변수로 주입
+if "OPENAI_API_KEY" in st.secrets:
+    os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
+
 load_dotenv()
 
 # ------------------------ 페이지 설정 ------------------------
